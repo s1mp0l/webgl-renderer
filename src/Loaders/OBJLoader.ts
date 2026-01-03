@@ -50,7 +50,7 @@ export class OBJLoader {
     
     // Map to keep track of unique vertices
     const uniqueVertices: Map<string, number> = new Map();
-    let currentIndex = 0;
+    const indexCounter = { value: 0 }; // Use object to pass by reference
 
     // Split the file into lines
     const lines = objText.split('\n');
@@ -98,9 +98,9 @@ export class OBJLoader {
         // Convert quads to triangles
         for (let i = 1; i <= vertexCount - 2; i++) {
           // Process vertices for the current triangle
-          this.processVertex(parts[1], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, currentIndex);
-          this.processVertex(parts[i + 1], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, currentIndex);
-          this.processVertex(parts[i + 2], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, currentIndex);
+          this.processVertex(parts[1], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, indexCounter);
+          this.processVertex(parts[i + 1], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, indexCounter);
+          this.processVertex(parts[i + 2], tempPositions, tempUVs, tempNormals, positions, uvs, normals, indices, uniqueVertices, indexCounter);
         }
       }
     }
@@ -136,7 +136,7 @@ export class OBJLoader {
     normals: number[],
     indices: number[],
     uniqueVertices: Map<string, number>,
-    currentIndex: number
+    indexCounter: { value: number }
   ): void {
     // Parse the vertex indices
     const vertexParts = vertexString.split('/');
@@ -182,13 +182,13 @@ export class OBJLoader {
     }
     
     // Add the index to our indices array
-    indices.push(currentIndex);
+    indices.push(indexCounter.value);
     
     // Store this vertex in our map
-    uniqueVertices.set(key, currentIndex);
+    uniqueVertices.set(key, indexCounter.value);
     
     // Increment the current index
-    currentIndex++;
+    indexCounter.value++;
   }
 
   /**

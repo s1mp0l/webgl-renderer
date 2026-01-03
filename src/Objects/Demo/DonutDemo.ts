@@ -6,6 +6,7 @@ import { Light } from '../Lights/Light';
 import { PointLight } from '../Lights/PointLight';
 import { Quad } from '../Geometry/Quad';
 import { Box } from '../Geometry/Box';
+import {DirectionalLight} from "../Lights/DirectionalLight";
 
 interface LightInfo {
   light: Light;
@@ -22,13 +23,13 @@ export class DonutDemo {
   private _modelLoader = ModelLoader.Instance;
 
   constructor() {
-    console.log('Creating SimplifiedDonutDemo...');
+    console.log('Creating DonutDemo...');
     this._renderer = new Renderer();
     this._Initialize();
   }
 
   private _Initialize(): void {
-    console.log('Initializing SimplifiedDonutDemo...');
+    console.log('Initializing DonutDemo...');
     window.addEventListener('resize', () => {
       this._OnWindowResize();
     }, false);
@@ -42,13 +43,13 @@ export class DonutDemo {
   }
 
   private async _Init(): Promise<void> {
-    console.log('Starting _Init...');
+    console.log('Starting _init...');
     // Create lights
     this._CreateLights();
 
     // Load donut model
     await this._LoadDonutModel();
-    console.log('_Init complete.');
+    console.log('_init complete.');
   }
 
   private _CreateLights(): void {
@@ -73,7 +74,7 @@ export class DonutDemo {
 
       (l as PointLight).SetColour(v[0], v[1], v[2]);
       (l as PointLight).SetPosition(p[0], p[1], p[2]);
-      (l as PointLight).SetRadius(8, 2);
+      (l as PointLight).SetRadius(8, 100);
 
       this._lights.push({
           light: l,
@@ -88,17 +89,13 @@ export class DonutDemo {
   private async _LoadDonutModel(): Promise<void> {
     console.log('Loading donut model...');
     try {
-      // Create a ground plane
+      // Create a ground plane with solid gray color
       console.log('Creating ground plane...');
-      const ground = this._renderer.CreateMeshInstance(
+      const ground = this._renderer.CreateColoredMeshInstance(
         new Quad(),
-        {
-          shader: 'default',
-          params: {
-            diffuseTexture: 'worn-bumpy-rock-albedo',
-            normalTexture: 'worn-bumpy-rock-normal',
-          }
-        });
+        'default',
+        [102, 102, 102] // Gray color
+      );
 
       ground.SetPosition(0, -2, -10);
       ground.RotateX(-Math.PI * 0.5);
@@ -111,19 +108,15 @@ export class DonutDemo {
         const model = await this._modelLoader.loadModel('./assets/models/test_donut.obj');
         console.log('Donut model loaded successfully.');
 
-        // Create model instance with textures
-        this._donutInstance = this._renderer.CreateMeshInstance(
+        // Create model instance with solid brown color
+        this._donutInstance = this._renderer.CreateColoredMeshInstance(
           model,
-          {
-            shader: 'default',
-            params: {
-              diffuseTexture: 'test-diffuse',
-              normalTexture: 'test-normal',
-            }
-          });
+          'default',
+          [204, 102, 51] // Brown color
+        );
 
         // Position the donut
-        this._donutInstance.SetPosition(0, 0, -10);
+        this._donutInstance.SetPosition(0, 2, -10);
 
         // Scale the donut to be visible
         this._donutInstance.Scale(3, 3, 3);
@@ -133,15 +126,11 @@ export class DonutDemo {
 
         // Fallback to a box if model loading fails
         console.log('Falling back to a box...');
-        this._donutInstance = this._renderer.CreateMeshInstance(
+        this._donutInstance = this._renderer.CreateColoredMeshInstance(
           new Box(),
-          {
-            shader: 'default',
-            params: {
-              diffuseTexture: 'test-diffuse',
-              normalTexture: 'test-normal',
-            }
-          });
+          'default',
+          [204, 102, 51] // Same brown color
+        );
 
         this._donutInstance.SetPosition(0, 0, -10);
         console.log('Box fallback created.');

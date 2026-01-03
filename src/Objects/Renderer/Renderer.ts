@@ -418,4 +418,28 @@ export class Renderer {
     this._quadColour.Bind(this._constants, 'colour');
     this._quadColour.Draw();
   }
+
+  /**
+   * Create a mesh instance with solid colors instead of textures
+   */
+  public CreateColoredMeshInstance(mesh: Mesh, shader: string, color: [number, number, number]): MeshInstance {
+    // Create a solid color texture on the fly
+    const colorTexture = new Texture().CreateSolidColor(color[0], color[1], color[2]);
+
+    const params: { [key: string]: Texture } = {
+      diffuseTexture: colorTexture,
+      normalTexture: this._textures['test-normal'] // Use a default normal map
+    };
+
+    const m = new MeshInstance(
+      mesh,
+      {
+        z: new ShaderInstance(this._shaders['z']),
+        colour: new ShaderInstance(this._shaders[shader])
+      }, params);
+
+    this._meshes.push(m);
+
+    return m;
+  }
 }

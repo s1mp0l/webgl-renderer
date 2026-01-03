@@ -3,3 +3,4 @@ export * from './Opaque/OpaqueShader';
 export * from './Quad/QuadShader';
 export * from './Quad/QuadColourShader';
 export * from './Simple/SimpleShader';
+export * from './Simple/SimpleColorShader';

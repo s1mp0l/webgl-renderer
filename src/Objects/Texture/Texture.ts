@@ -13,6 +13,44 @@ export class Texture {
     return this;
   }
 
+  /**
+   * Create a solid color texture
+   * @param r Red component (0-255)
+   * @param g Green component (0-255)
+   * @param b Blue component (0-255)
+   * @param a Alpha component (0-255)
+   * @returns This texture instance
+   */
+  public CreateSolidColor(r: number, g: number, b: number, a: number = 255): Texture {
+    this._name = `solid_${r}_${g}_${b}_${a}`;
+    
+    if (!GL) {
+      throw new Error('WebGL context is not initialized');
+    }
+
+    this._texture = GL.createTexture();
+    GL.bindTexture(GL.TEXTURE_2D, this._texture);
+    GL.texImage2D(
+      GL.TEXTURE_2D, 
+      0, 
+      GL.RGBA,
+      1, 1, 0, 
+      GL.RGBA, 
+      GL.UNSIGNED_BYTE,
+      new Uint8Array([r, g, b, a])
+    );
+    
+    // Set texture parameters
+    GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.NEAREST);
+    GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.NEAREST);
+    GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_WRAP_S, GL.CLAMP_TO_EDGE);
+    GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_WRAP_T, GL.CLAMP_TO_EDGE);
+    
+    GL.bindTexture(GL.TEXTURE_2D, null);
+    
+    return this;
+  }
+
   private _Load(src: string): void {
     if (!GL) {
       throw new Error('WebGL context is not initialized');

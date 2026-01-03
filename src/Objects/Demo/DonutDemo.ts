@@ -119,7 +119,7 @@ export class DonutDemo {
         this._donutInstance.SetPosition(0, 2, -10);
 
         // Scale the donut to be visible
-        this._donutInstance.Scale(1, 1, 1);
+        this._donutInstance.Scale(5, 5, 5);
         console.log('Donut instance created and positioned.');
       } catch (error) {
         console.error('Error loading donut model:', error);

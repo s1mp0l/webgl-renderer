@@ -1,5 +1,5 @@
-import { GL } from '../globals';
-import { ShaderInstance } from './ShaderInstance';
+import { GL } from '../../globals';
+import { ShaderInstance } from '../Shader/ShaderInstance';
 
 interface BufferInfo {
   buffer: WebGLBuffer;
@@ -32,10 +32,10 @@ export class Mesh {
       if (!buffer) {
         throw new Error('Failed to create buffer');
       }
-      
+
       GL.bindBuffer(GL.ELEMENT_ARRAY_BUFFER, buffer);
       GL.bufferData(GL.ELEMENT_ARRAY_BUFFER, new Uint16Array(info.data), GL.STATIC_DRAW);
-      
+
       this._buffers[name] = {
         buffer,
         data: info.data
@@ -45,10 +45,10 @@ export class Mesh {
       if (!buffer) {
         throw new Error('Failed to create buffer');
       }
-      
+
       GL.bindBuffer(GL.ARRAY_BUFFER, buffer);
       GL.bufferData(GL.ARRAY_BUFFER, new Float32Array(info.data), GL.STATIC_DRAW);
-      
+
       this._buffers[name] = {
         buffer,
         size: info.size,

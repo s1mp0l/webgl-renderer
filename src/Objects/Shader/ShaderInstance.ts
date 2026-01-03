@@ -1,6 +1,6 @@
-import { GL } from '../globals';
+import { GL } from '../../globals';
 import { Shader, ShaderUniforms } from './Shader';
-import { Texture } from './Texture';
+import { Texture } from '../Texture/Texture';
 
 interface UniformValue {
   location: WebGLUniformLocation | null;
@@ -24,7 +24,7 @@ export class ShaderInstance {
   constructor(shader: Shader) {
     this._shaderData = shader;
     this._uniforms = {};
-    
+
     for (let k in shader.uniforms) {
       this._uniforms[k] = {
         location: shader.uniforms[k].location,
@@ -32,7 +32,7 @@ export class ShaderInstance {
         value: null
       };
     }
-    
+
     this._attribs = {...shader.attribs};
   }
 
@@ -60,7 +60,7 @@ export class ShaderInstance {
     if (!GL) {
       throw new Error('WebGL context is not initialized');
     }
-    
+
     this._shaderData.Bind();
 
     let textureIndex = 0;

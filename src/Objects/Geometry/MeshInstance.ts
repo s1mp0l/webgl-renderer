@@ -1,7 +1,7 @@
 import { mat3, mat4, quat, vec3 } from 'gl-matrix';
 import { Mesh } from './Mesh';
-import { ShaderInstance } from './ShaderInstance';
-import { Texture } from './Texture';
+import { ShaderInstance } from '../Shader/ShaderInstance';
+import { Texture } from '../Texture/Texture';
 
 interface ShaderMap {
   [key: string]: ShaderInstance;
@@ -31,7 +31,7 @@ export class MeshInstance {
       const s = shaders[sk];
       for (let k in shaderParams) {
         s.SetTexture(k, shaderParams[k]);
-      }  
+      }
     }
 
     this._position = vec3.create();

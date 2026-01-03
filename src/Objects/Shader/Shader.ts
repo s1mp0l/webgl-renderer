@@ -1,5 +1,5 @@
-import { GL } from '../globals';
-import { ShaderDefines } from '../types';
+import { GL } from '../../globals';
+import { ShaderDefines } from '../../types';
 
 export interface ShaderAttribs {
   positions: number;
@@ -26,7 +26,7 @@ export class Shader {
   private _fsProgram: WebGLShader | null = null;
   private _shader: WebGLProgram;
   private _defines: ShaderDefines;
-  
+
   public attribs: ShaderAttribs;
   public uniforms: ShaderUniforms;
 
@@ -66,11 +66,11 @@ export class Shader {
     GL.attachShader(this._shader, this._vsProgram);
     GL.attachShader(this._shader, this._fsProgram);
     GL.linkProgram(this._shader);
-  
+
     if (!GL.getProgramParameter(this._shader, GL.LINK_STATUS)) {
       throw new Error('Failed to link shader program');
     }
-  
+
     this.attribs = {
       positions: GL.getAttribLocation(this._shader, 'position'),
       normals: GL.getAttribLocation(this._shader, 'normal'),
@@ -164,22 +164,22 @@ export class Shader {
     }
 
     const shader = GL.createShader(type);
-    
+
     if (!shader) {
       console.error('Failed to create shader');
       return null;
     }
-  
+
     GL.shaderSource(shader, source);
     GL.compileShader(shader);
-  
+
     if (!GL.getShaderParameter(shader, GL.COMPILE_STATUS)) {
       console.log(GL.getShaderInfoLog(shader));
       console.log(source);
       GL.deleteShader(shader);
       return null;
     }
-  
+
     return shader;
   }
 

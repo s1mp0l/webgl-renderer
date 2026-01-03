@@ -1,4 +1,4 @@
-import { GL } from '../globals';
+import { GL } from '../../globals';
 
 export class Texture {
   // Changed to protected so it can be accessed by Renderer
@@ -30,9 +30,9 @@ export class Texture {
       if (!GL || !this._texture) {
         throw new Error('WebGL context or texture is not initialized');
       }
-      
+
       GL.bindTexture(GL.TEXTURE_2D, this._texture);
-      GL.texImage2D(GL.TEXTURE_2D, 0, GL.RGBA, GL.RGBA, GL.UNSIGNED_BYTE, img);  
+      GL.texImage2D(GL.TEXTURE_2D, 0, GL.RGBA, GL.RGBA, GL.UNSIGNED_BYTE, img);
       GL.generateMipmap(GL.TEXTURE_2D);
       GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.LINEAR_MIPMAP_LINEAR);
       GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.LINEAR);
@@ -44,7 +44,7 @@ export class Texture {
     if (!GL || !this._texture) {
       return;
     }
-    
+
     GL.activeTexture(GL.TEXTURE0 + index);
     GL.bindTexture(GL.TEXTURE_2D, this._texture);
   }
@@ -53,15 +53,15 @@ export class Texture {
     if (!GL) {
       return;
     }
-    
+
     GL.bindTexture(GL.TEXTURE_2D, null);
   }
-  
+
   // Add getter for texture
   public get texture(): WebGLTexture | null {
     return this._texture;
   }
-  
+
   // Add setter for texture
   public set texture(value: WebGLTexture | null) {
     this._texture = value;

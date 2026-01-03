@@ -12,24 +12,22 @@ A WebGL2 renderer implemented in TypeScript with deferred lighting.
 
 ## Project Structure
 
-- `src/classes/` - TypeScript classes for the renderer
-- `src/shaders/` - GLSL shaders as TypeScript string constants
-- `resources/` - Textures and other assets
+- `src/Objects/` - TypeScript classes for the renderer
+- `src/Shaders/` - GLSL shaders as TypeScript string constants
+- `assets/` - Textures and other assets
 
 ## Development
 
 ### Prerequisites
 
 - Node.js (v14 or later recommended)
-- npm or yarn
+- yarn
 
 ### Setup
 
 Install dependencies:
 
 ```bash
-npm install
-# or
 yarn
 ```
 
@@ -38,8 +36,6 @@ yarn
 Run the development server:
 
 ```bash
-npm run dev
-# or
 yarn dev
 ```
 
@@ -50,8 +46,6 @@ This will start a local development server with hot reloading at http://localhos
 Create a production build:
 
 ```bash
-npm run build
-# or
 yarn build
 ```
 
@@ -62,8 +56,6 @@ The compiled files will be in the `dist/` directory.
 Preview the production build locally:
 
 ```bash
-npm run preview
-# or
 yarn preview
 ```
 

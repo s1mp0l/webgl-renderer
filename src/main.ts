@@ -1,4 +1,4 @@
-import { LightPrepassDemo } from './classes';
+import { LightPrepassDemo } from './Objects';
 
 let _APP: LightPrepassDemo | null = null;
 

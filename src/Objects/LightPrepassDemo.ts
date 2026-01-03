@@ -1,10 +1,10 @@
 import { vec3 } from 'gl-matrix';
-import { Box } from './Box';
-import { Light } from './Light';
-import { MeshInstance } from './MeshInstance';
-import { PointLight } from './PointLight';
-import { Quad } from './Quad';
-import { Renderer } from './Renderer';
+import { Box } from './Geometry/Box';
+import { Light } from './Lights/Light';
+import { MeshInstance } from './Geometry/MeshInstance';
+import { PointLight } from './Lights/PointLight';
+import { Quad } from './Geometry/Quad';
+import { Renderer } from './Renderer/Renderer';
 
 interface LightInfo {
   light: Light;
@@ -48,7 +48,7 @@ export class LightPrepassDemo {
 
     for (let i = -9; i <= 9; i++) {
       const l = this._renderer.CreateLight('point');
-      
+
       if (!l) {
         continue;
       }
@@ -102,7 +102,7 @@ export class LightPrepassDemo {
               }
             });
         m.SetPosition(x * 4, 0, -y * 4);
-    
+
         this._meshes.push(m);
       }
     }

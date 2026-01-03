@@ -1,18 +1,18 @@
 import { mat3, mat4, vec2, vec3, vec4 } from 'gl-matrix';
-import { GL, setGLContext } from '../globals';
-import { OPAQUE_FS, OPAQUE_VS, QUAD_COLOUR_FS, QUAD_COLOUR_VS, QUAD_FS, QUAD_VS, SIMPLE_FS, SIMPLE_VS } from '../shaders';
-import { Box } from './Box';
-import { DirectionalLight } from './DirectionalLight';
-import { Light } from './Light';
-import { Mesh } from './Mesh';
-import { MeshInstance } from './MeshInstance';
-import { OrthoCamera } from './OrthoCamera';
-import { PerspectiveCamera } from './PerspectiveCamera';
-import { PointLight } from './PointLight';
-import { Quad } from './Quad';
-import { Shader } from './Shader';
-import { ShaderInstance } from './ShaderInstance';
-import { Texture } from './Texture';
+import { GL, setGLContext } from '../../globals';
+import { OPAQUE_FS, OPAQUE_VS, QUAD_COLOUR_FS, QUAD_COLOUR_VS, QUAD_FS, QUAD_VS, SIMPLE_FS, SIMPLE_VS } from '../../Shaders';
+import { Box } from '../Geometry/Box';
+import { DirectionalLight } from '../Lights/DirectionalLight';
+import { Light } from '../Lights/Light';
+import { Mesh } from '../Geometry/Mesh';
+import { MeshInstance } from '../Geometry/MeshInstance';
+import { OrthoCamera } from '../Camera/OrthoCamera';
+import { PerspectiveCamera } from '../Camera/PerspectiveCamera';
+import { PointLight } from '../Lights/PointLight';
+import { Quad } from '../Geometry/Quad';
+import { Shader } from '../Shader/Shader';
+import { ShaderInstance } from '../Shader/ShaderInstance';
+import { Texture } from '../Texture/Texture';
 
 interface Constants {
   [key: string]: any;
@@ -71,7 +71,7 @@ export class Renderer {
       alert("Unable to initialize WebGL. Your browser or machine may not support it.");
       throw new Error("WebGL not supported");
     }
-    
+
     // Set the global GL context
     setGLContext(gl);
 
@@ -80,12 +80,12 @@ export class Renderer {
     this._lights = [];
 
     this._textures = {};
-    this._textures['test-diffuse'] = new Texture().Load('./resources/rough-wet-cobble-albedo-1024.png');
-    this._textures['test-normal'] = new Texture().Load('./resources/rough-wet-cobble-normal-1024.jpg');
+    this._textures['test-diffuse'] = new Texture().Load('./assets/rough-wet-cobble-albedo-1024.png');
+    this._textures['test-normal'] = new Texture().Load('./assets/rough-wet-cobble-normal-1024.jpg');
     this._textures['worn-bumpy-rock-albedo'] = new Texture().Load(
-        './resources/worn-bumpy-rock-albedo-1024.png');
+        './assets/worn-bumpy-rock-albedo-1024.png');
     this._textures['worn-bumpy-rock-normal'] = new Texture().Load(
-        './resources/worn-bumpy-rock-normal-1024.jpg');
+        './assets/worn-bumpy-rock-normal-1024.jpg');
 
     this._shaders = {};
     this._shaders['z'] = new Shader(SIMPLE_VS, SIMPLE_FS);
@@ -144,7 +144,7 @@ export class Renderer {
     GL.bindTexture(GL.TEXTURE_2D, this._normalBuffer);
     GL.texImage2D(
         GL.TEXTURE_2D, 0, GL.RGBA32F, window.innerWidth, window.innerHeight,
-        0, GL.RGBA, GL.FLOAT, null);  
+        0, GL.RGBA, GL.FLOAT, null);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.NEAREST);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.NEAREST);
     GL.bindTexture(GL.TEXTURE_2D, null);
@@ -153,7 +153,7 @@ export class Renderer {
     GL.bindTexture(GL.TEXTURE_2D, this._positionBuffer);
     GL.texImage2D(
         GL.TEXTURE_2D, 0, GL.RGBA32F, window.innerWidth, window.innerHeight,
-        0, GL.RGBA, GL.FLOAT, null);  
+        0, GL.RGBA, GL.FLOAT, null);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.NEAREST);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.NEAREST);
     GL.bindTexture(GL.TEXTURE_2D, null);
@@ -162,7 +162,7 @@ export class Renderer {
     GL.bindTexture(GL.TEXTURE_2D, this._lightBuffer);
     GL.texImage2D(
         GL.TEXTURE_2D, 0, GL.RGBA32F, window.innerWidth, window.innerHeight,
-        0, GL.RGBA, GL.FLOAT, null);  
+        0, GL.RGBA, GL.FLOAT, null);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.NEAREST);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.NEAREST);
     GL.bindTexture(GL.TEXTURE_2D, null);
@@ -171,7 +171,7 @@ export class Renderer {
     GL.bindTexture(GL.TEXTURE_2D, this._colourBuffer);
     GL.texImage2D(
         GL.TEXTURE_2D, 0, GL.RGBA32F, window.innerWidth, window.innerHeight,
-        0, GL.RGBA, GL.FLOAT, null);  
+        0, GL.RGBA, GL.FLOAT, null);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MIN_FILTER, GL.NEAREST);
     GL.texParameteri(GL.TEXTURE_2D, GL.TEXTURE_MAG_FILTER, GL.NEAREST);
     GL.bindTexture(GL.TEXTURE_2D, null);
@@ -257,7 +257,7 @@ export class Renderer {
     if (!GL) {
       throw new Error('WebGL context is not initialized');
     }
-    
+
     this._canvas.width = w;
     this._canvas.height = h;
     GL.viewport(0, 0, w, h);
@@ -298,12 +298,12 @@ export class Renderer {
       vec3.add(rightPos, rightPos, vec3.fromValues(lightRadius, 0, 0));
       vec3.add(upPos, upPos, vec3.fromValues(0, -lightRadius, 0));
 
-      const center = _TransformToScreenSpace((light as any)._position);    
+      const center = _TransformToScreenSpace((light as any)._position);
       const up = _TransformToScreenSpace(upPos);
       const right = _TransformToScreenSpace(rightPos);
 
       const radius = 2 * Math.max(
-          vec2.distance([center[0], center[1]], [up[0], up[1]]), 
+          vec2.distance([center[0], center[1]], [up[0], up[1]]),
           vec2.distance([center[0], center[1]], [right[0], right[1]]));
 
       quad.SetPosition(center[0], center[1], -10);
@@ -315,7 +315,7 @@ export class Renderer {
     if (!GL) {
       throw new Error('WebGL context is not initialized');
     }
-    
+
     this._constants['resolution'] = vec4.fromValues(
         window.innerWidth, window.innerHeight, 0, 0);
     this._camera.UpdateConstants(this._constants);
@@ -372,7 +372,7 @@ export class Renderer {
         // Calculate screenspace size
         this._SetQuadSizeForLight(quad, l as PointLight);
       }
-      
+
       if (quad) {
         quad.Bind(this._constants, 'light');
         quad.Draw();
